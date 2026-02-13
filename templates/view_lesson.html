@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container animate-fade-in" style="padding: 2rem; max-width: 900px; margin: 0 auto;">
+    <header style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+        <button onclick="history.back()" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Pas
+        </button>
+        <div class="badge"
+            style="background: white; padding: 8px 15px; border-radius: 20px; font-weight: bold; color: var(--primary-color); box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+            {{ lesson.subject }}
+        </div>
+    </header>
+
+    <h1 style="text-align: center; margin-bottom: 2.5rem; color: var(--primary-color);">{{ lesson.topic }}</h1>
+
+    <div id="lesson-content-display" class="glass-panel" style="padding: 3rem; line-height: 1.8; font-size: 1.1rem;">
+        <!-- Content will be rendered by JS -->
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        try {
+            const rawContent = {{ lesson.content | safe
+        }};
+    const content = typeof rawContent === 'string' ? JSON.parse(rawContent) : rawContent;
+
+    let formattedContent = (content.content || "")
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>')
+        .replace(/\[FIGURE DESCRIPTION: (.*?)\]/g, '<div class="ai-figure-placeholder" style="background: rgba(74,144,226,0.1); border: 2px dashed var(--primary-color); padding: 20px; border-radius: 10px; text-align: center; margin: 20px 0;">🖼️ <em style="color: #666;">$1</em></div>');
+
+    document.getElementById('lesson-content-display').innerHTML = formattedContent;
+        } catch (e) {
+        console.error("Error parsing lesson content", e);
+        document.getElementById('lesson-content-display').innerText = "Gabim gjatë ngarkimit të përmbajtjes.";
+    }
+    });
+</script>
+{% endblock %}

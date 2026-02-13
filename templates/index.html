@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <h1 class="hero-title animate-fade-in">Unlock Your Potential with AI</h1>
+    <p class="hero-subtitle animate-fade-in" style="animation-delay: 0.2s;">
+        Personalized lessons, interactive exercises, and a futuristic learning experience tailored just for you.
+    </p>
+
+    <div class="animate-fade-in" style="animation-delay: 0.4s;">
+        <a href="{{ url_for('register') }}" class="btn" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Get Started
+            Free</a>
+    </div>
+
+    <div class="features-grid animate-fade-in" style="animation-delay: 0.6s;">
+        <div class="glass-panel feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI Tutor</h3>
+            <p>Lessons generated specifically for your learning style and pace.</p>
+        </div>
+        <div class="glass-panel feature-card" style="animation-delay: 0.1s;">
+            <div class="feature-icon">📊</div>
+            <h3>Smart Stats</h3>
+            <p>Track your progress with beautiful, real-time analytics.</p>
+        </div>
+        <div class="glass-panel feature-card" style="animation-delay: 0.2s;">
+            <div class="feature-icon">🎯</div>
+            <h3>Gamified</h3>
+            <p>Earn points, beat your high score, and make learning fun.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

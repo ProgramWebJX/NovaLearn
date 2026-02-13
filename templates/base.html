@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Novalearn - AI Learning{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> <!-- FontAwesome -->
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">Novalearn AI</div>
+        <div class="navbar-links">
+            <!-- Font Size Accessbility -->
+            <button onclick="resizeFont(-1)" class="btn btn-secondary" style="padding: 5px 12px; font-size: 0.8rem;"
+                title="Decrease Font">A-</button>
+            <button onclick="resizeFont(1)" class="btn btn-secondary" style="padding: 5px 12px; font-size: 0.8rem;"
+                title="Increase Font">A+</button>
+
+            {% if current_user.is_authenticated %}
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Paneli</a>
+                <a href="{{ url_for('my_lessons') }}" class="nav-link">Mësimet e Mia</a>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Dil</a>
+            </div>
+            {% else %}
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+            <a href="{{ url_for('register') }}" class="btn">Start Learning</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1200px; margin: 0 auto; width: 95%;">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div style="margin-top: 2rem;">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Novalearn AI. Future of Education.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

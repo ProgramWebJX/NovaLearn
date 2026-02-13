@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="onboarding-container" style="max-width: 600px; margin: 2rem auto;">
+    <div class="glass-panel animate-fade-in">
+        <h2 style="text-align: center;">Personalizoni Eksperiencën Tuaj</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 2rem;">Ndihmoni inteligjencën tonë artificiale të
+            kuptojë se si mësoni më mirë.</p>
+
+        <form action="{{ url_for('onboarding') }}" method="POST">
+            <div class="form-group">
+                <label>Sa vjeç jeni?</label>
+                <input type="number" name="age" placeholder="Mosha" required min="5" max="100">
+            </div>
+
+            <div class="form-group">
+                <label>Niveli i Shkollimit</label>
+                <select name="grade_level" required>
+                    <option value="" disabled selected>Zgjidhni nivelin</option>
+                    <option value="Fillore">Shkolla Fillore</option>
+                    <option value="Cikli i Lartë">Cikli i Lartë (9-vjeçare)</option>
+                    <option value="Gjimnaz">Gjimnaz</option>
+                    <option value="Universitet">Universitet</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Cila lëndë ju duket më e vështirë?</label>
+                <input type="text" name="weak_subjects" placeholder="p.sh. Matematikë, Fizikë, Histori">
+            </div>
+
+            <div class="form-group">
+                <label>Si mësoni më mirë?</label>
+                <select name="learning_style" required>
+                    <option value="Text">Me Tekst (Lexim i detajuar)</option>
+                    <option value="Images">Vizual (Diagrama dhe Imazhe)</option>
+                    <option value="Both">Të dyja (E balancuar)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Përfundo Konfigurimin</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

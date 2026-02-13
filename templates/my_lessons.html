@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container animate-fade-in" style="padding: 2rem;">
+    <header style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+        <h1>Mësimet e Mia 📚</h1>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Kthehu në Dashboard</a>
+    </header>
+
+    <div class="lessons-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+        {% for lesson in lessons %}
+        <div class="glass-panel lesson-card" style="padding: 1.5rem; transition: transform 0.2s; cursor: pointer;" onclick="window.location.href='{{ url_for('view_lesson', lesson_id=lesson.id) }}'">
+            <div style="font-size: 0.8rem; color: var(--primary-color); font-weight: bold; margin-bottom: 0.5rem;">{{ lesson.subject }}</div>
+            <h3 style="margin-bottom: 1rem;">{{ lesson.topic }}</h3>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Krijuar më: {{ lesson.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+            <button class="btn btn-small" style="width: 100%;">Lexo Mësimin</button>
+        </div>
+        {% else %}
+        <div class="glass-panel" style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+            <p>Nuk keni asnjë mësim të ruajtur ende. Zhvilloni një mësim të ri në Dashboard!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.lesson-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+</style>
+{% endblock %}

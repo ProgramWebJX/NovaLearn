@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="payment-container" style="max-width: 800px; margin: 2rem auto; text-align: center;">
+    <h1 class="animate-fade-in">Choose Your Plan</h1>
+    <p class="animate-fade-in" style="color: #666; margin-bottom: 2rem;">Invest in your future with Novalearn AI.</p>
+
+    <div class="plans-grid" style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+        <!-- Free Trial Plan -->
+        <div class="glass-panel animate-fade-in"
+            style="flex: 1; min-width: 250px; border: 2px solid var(--primary-color); position: relative;">
+            <div
+                style="background: var(--primary-color); color: white; padding: 5px 10px; position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); border-radius: 20px; font-weight: bold;">
+                MOST POPULAR</div>
+            <h3>30-Day Free Trial</h3>
+            <h2 style="font-size: 2.5rem; color: var(--primary-color);">$0 <span style="font-size: 1rem; color: #666;">/
+                    30 days</span></h2>
+            <p>Then $2.00/month</p>
+            <ul style="text-align: left; margin: 1.5rem 0;">
+                <li>✅ Full AI Access</li>
+                <li>✅ Unlimited Lessons</li>
+                <li>✅ Progress Tracking</li>
+            </ul>
+            <button onclick="startTrial()" class="btn" style="width: 100%;">Start Free Trial</button>
+            <p style="font-size: 0.8rem; margin-top: 10px; color: #888;">No commitment. Cancel anytime.</p>
+        </div>
+
+        <!-- Monthly Plan -->
+        <div class="glass-panel animate-fade-in" style="flex: 1; min-width: 250px; animation-delay: 0.1s;">
+            <h3>Monthly Plan</h3>
+            <h2 style="font-size: 2.5rem;">$2 <span style="font-size: 1rem; color: #666;">/ month</span></h2>
+            <p>Billed monthly</p>
+            <ul style="text-align: left; margin: 1.5rem 0;">
+                <li>✅ Full AI Access</li>
+                <li>✅ Unlimited Lessons</li>
+                <li>✅ Priority Support</li>
+            </ul>
+            <button onclick="showPaymentModal()" class="btn btn-secondary" style="width: 100%;">Subscribe Now</button>
+        </div>
+    </div>
+
+    <!-- Financial Aid Link -->
+    <div style="margin-top: 2rem; font-size: 0.9rem;">
+        <p>Cannot afford the subscription? <a href="#" onclick="showFinancialAid()">Apply for Financial Aid</a>.</p>
+    </div>
+</div>
+
+<!-- Financial Aid Modal -->
+<div id="financial-aid-modal" class="glass-panel"
+    style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; width: 90%; max-width: 500px; background: white;">
+    <h3>Financial Aid Application</h3>
+    <p>We believe education should be accessible to everyone. Please tell us why you need aid.</p>
+    <textarea placeholder="I am a student and..." style="width: 100%; height: 100px; margin: 10px 0;"></textarea>
+    <div style="display: flex; gap: 10px; justify-content: flex-end;">
+        <button onclick="closeFinancialAid()" class="btn btn-secondary">Cancel</button>
+        <button onclick="submitFinancialAid()" class="btn">Submit Application</button>
+    </div>
+</div>
+
+<script>
+    function startTrial() {
+        if (confirm("Start your 30-day free trial? You won't be charged today.")) {
+            window.location.href = "{{ url_for('activate_trial') }}";
+        }
+    }
+
+    function showPaymentModal() {
+        alert("Redirecting to secure payment gateway... (Mock)");
+    }
+
+    function showFinancialAid() {
+        document.getElementById('financial-aid-modal').style.display = 'block';
+    }
+
+    function closeFinancialAid() {
+        document.getElementById('financial-aid-modal').style.display = 'none';
+    }
+
+    function submitFinancialAid() {
+        alert("Application received. We have granted you full access for 6 months.");
+        window.location.href = "{{ url_for('activate_trial') }}";
+    }
+</script>
+{% endblock %}

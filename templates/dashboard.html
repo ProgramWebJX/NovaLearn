@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar animate-slide-in">
+        <div class="user-profile">
+            <h3>Hello, {{ user.name }}</h3>
+            <p>Level: {{ user.grade_level }}</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="sidebar-item active" onclick="showSection('dashboard-home')">
+                    <i class="fas fa-home"></i> Home
+                </li>
+                <li class="sidebar-item" onclick="window.location.href='/my_lessons'">
+                    <i class="fas fa-history"></i> My Lessons
+                </li>
+                <li class="sidebar-item" onclick="showSection('new-lesson')">
+                    <i class="fas fa-book-open"></i> New Lesson
+                </li>
+                <li class="sidebar-item" onclick="showSection('stats')">
+                    <i class="fas fa-chart-line"></i> Stats
+                </li>
+            </ul>
+        </nav>
+
+        <div
+            style="margin-top: auto; padding: 1.5rem; background: rgba(255,255,255,0.4); border-radius: 15px; border: 1px solid rgba(255,255,255,0.5);">
+            <h4 style="margin-bottom: 0.5rem; font-size: 0.9rem; color: #555;">Daily Goal</h4>
+            <div class="progress-container">
+                <div class="progress-fill" style="width: 50%;"></div>
+            </div>
+            <small style="display: block; margin-top: 5px; color: #777;">30/60 min</small>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Section: Dashboard Home -->
+        <div id="section-dashboard-home" class="animate-fade-in">
+            <header style="margin-bottom: 2rem;">
+                <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Welcome back, {{ user.name }}! 🚀</h1>
+                <p style="font-size: 1.1rem; color: #666;">Ready to explore new knowledge today?</p>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card glass-panel" onclick="startQuickLesson('Math')">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">📐</div>
+                    <h3>Mathematics</h3>
+                    <p>Start Quick Lesson</p>
+                </div>
+                <div class="stat-card glass-panel" onclick="startQuickLesson('Science')">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">🧬</div>
+                    <h3>Science</h3>
+                    <p>Start Quick Lesson</p>
+                </div>
+                <div class="stat-card glass-panel" onclick="startQuickLesson('History')">
+                    <div style="font-size: 2rem; margin-bottom: 10px;">🏛️</div>
+                    <h3>History</h3>
+                    <p>Start Quick Lesson</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 2.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3>Mësimet e Fundit</h3>
+                    <a href="{{ url_for('my_lessons') }}"
+                        style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;">Shiko të gjitha
+                        →</a>
+                </div>
+                <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    {% for lesson in recent_lessons %}
+                    <div class="glass-panel" style="padding: 1rem; cursor: pointer; transition: transform 0.2s;"
+                        onclick="window.location.href='{{ url_for('view_lesson', lesson_id=lesson.id) }}'">
+                        <div style="font-size: 0.7rem; color: var(--primary-color); font-weight: bold;">{{
+                            lesson.subject }}</div>
+                        <h4 style="margin: 0.5rem 0;">{{ lesson.topic }}</h4>
+                        <small style="color: #888;">{{ lesson.created_at.strftime('%d %b') }}</small>
+                    </div>
+                    {% else %}
+                    <div class="glass-panel"
+                        style="grid-column: 1 / -1; padding: 1.5rem; text-align: center; color: #888;">
+                        Nuk keni asnjë mësim ende. Filloni një sot!
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="glass-panel" style="margin-top: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h3>Weekly Progress</h3>
+                    <select style="width: auto; padding: 5px 10px; margin: 0;">
+                        <option>This Week</option>
+                        <option>Last Week</option>
+                    </select>
+                </div>
+                <canvas id="progressChart" height="100"></canvas>
+            </div>
+        </div>
+
+        <!-- Section: New Lesson -->
+        <div id="section-new-lesson" style="display: none;" class="animate-fade-in">
+            <h2 style="font-size: 2rem; margin-bottom: 1.5rem;">Create New Lesson</h2>
+            <div class="glass-panel" style="max-width: 700px; margin: 0 auto;">
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="font-weight: 600; color: #444; margin-bottom: 0.5rem; display: block;">Subject</label>
+                    <select id="lesson-subject" class="input-field" style="padding: 12px;">
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="History">History</option>
+                        <option value="Biology">Biology</option>
+                        <option value="Literature">Literature</option>
+                        <option value="Computer Science">Computer Science</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 2rem;">
+                    <label style="font-weight: 600; color: #444; margin-bottom: 0.5rem; display: block;">Topic</label>
+                    <input type="text" id="lesson-topic" class="input-field"
+                        placeholder="e.g., Newton's Laws, The Renaissance..." style="padding: 12px;">
+                </div>
+
+                <button id="generate-btn" onclick="generateLesson()" class="btn"
+                    style="width: 100%; font-size: 1.1rem; padding: 15px;">
+                    Generate Lesson with AI ✨
+                </button>
+
+                <div id="loading-spinner"
+                    style="display: none; margin-top: 1.5rem; text-align: center; color: var(--primary-color);">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p style="margin-top: 10px;">Crafting your personalized lesson...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Lesson View -->
+        <div id="section-lesson-view" style="display: none;" class="animate-fade-in">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <button onclick="showSection('dashboard-home')" class="btn btn-secondary"
+                    style="padding: 8px 15px; font-size: 0.9rem;">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <div class="timer-badge"
+                    style="background: white; padding: 8px 15px; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); font-weight: bold; color: var(--primary-color);">
+                    ⏱️ <span id="lesson-timer">15:00</span>
+                </div>
+            </div>
+
+            <h2 id="lesson-title"
+                style="font-size: 2.2rem; text-align: center; margin-bottom: 2rem; color: var(--primary-color);">Lesson
+                Title</h2>
+
+            <div id="lesson-content" class="glass-panel lesson-content"
+                style="font-size: 1.1rem; line-height: 1.8; padding: 3rem;">
+                <!-- AI Content Goes Here -->
+            </div>
+
+            <div class="lesson-actions" style="margin-top: 3rem; text-align: center;">
+                <button onclick="finishLesson()" class="btn" style="padding: 15px 40px; font-size: 1.2rem;">
+                    ✅ Complete Lesson
+                </button>
+            </div>
+        </div>
+
+        <!-- Section: Exercises -->
+        <div id="section-exercises" style="display: none;" class="animate-fade-in">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2 id="exercise-step-title">Ushtrimet</h2>
+                <div class="exercise-progress" style="font-weight: bold; color: var(--primary-color);">
+                    Hapi <span id="current-step">1</span>/4
+                </div>
+            </div>
+
+            <div id="exercise-container" class="glass-panel" style="min-height: 400px; padding: 3rem;">
+                <!-- Exercises Rendered Here -->
+            </div>
+
+            <div id="exercise-actions" style="margin-top: 2rem; text-align: center; display: none;">
+                <button id="next-step-btn" onclick="nextStep()" class="btn" style="padding: 12px 30px;">Vazhdo
+                    →</button>
+            </div>
+        </div>
+
+        <!-- Section: Stats -->
+        <div id="section-stats" style="display: none;" class="animate-fade-in">
+            <h2>Statistikat Tuaja</h2>
+            <div class="glass-panel">
+                <h3>Koha Totale e Studimit</h3>
+                <div style="font-size: 3rem; font-weight: 800; color: var(--primary-color); margin: 1rem 0;">
+                    {{ user.total_study_time }} <span style="font-size: 1.5rem; color: #777;">minuta</span>
+                </div>
+                <p>Vazhdoni punën e shkëlqyer! Ju po bëni progres çdo ditë. 🌟</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Chatbot Widget -->
+<div id="chatbot-widget" class="glass-panel"
+    style="display: none; position: fixed; bottom: 80px; right: 20px; width: 300px; flex-direction: column; height: 400px; padding: 0;">
+    <div
+        style="background: var(--primary-color); padding: 10px; color: white; border-radius: 15px 15px 0 0; display: flex; justify-content: space-between;">
+        <span>Mësuesi AI 🤖</span>
+        <span onclick="toggleChat()" style="cursor: pointer;">✖</span>
+    </div>
+    <div id="chat-messages" style="flex: 1; padding: 10px; overflow-y: auto;">
+        <div class="message bot"
+            style="background: var(--primary-color); color: white; padding: 10px; border-radius: 10px; max-width: 80%;">
+            Përshëndetje! Unë jam këtu për t'ju ndihmuar me mësimin tuaj aktual. Më pyesni për çdo gjë!
+        </div>
+    </div>
+    <div style="padding: 10px; display: flex; gap: 5px;">
+        <input type="text" id="chat-input" placeholder="Pyet diçka..." class="input-field" style="margin: 0;">
+        <button onclick="sendMessage()" class="btn" style="padding: 0 15px;">➤</button>
+    </div>
+</div>
+
+<button id="chat-toggle-btn" onclick="toggleChat()" class="btn"
+    style="position: fixed; bottom: 20px; right: 20px; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+    💬
+</button>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

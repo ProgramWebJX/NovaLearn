@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="glass-panel auth-card animate-fade-in">
+        <h2>Join Novalearn</h2>
+        <form action="{{ url_for('register') }}" method="POST">
+            <input type="text" name="name" placeholder="Full Name" class="input-field" required>
+            <input type="email" name="email" placeholder="Email Address" class="input-field" required>
+            <input type="password" name="password" placeholder="Password" class="input-field" required>
+
+            <div style="text-align: left; margin: 15px 0; font-size: 0.9rem; color: #555;">
+                <input type="checkbox" id="terms" required style="width: auto; margin-right: 5px;">
+                <label for="terms">I accept the <a href="#">Terms & Conditions</a></label>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Create Account</button>
+        </form>
+        <p style="margin-top: 1.5rem; color: #666;">
+            Already have an account? <br>
+            <a href="{{ url_for('login') }}" style="font-weight: 600;">Login here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
